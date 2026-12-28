@@ -30,3 +30,19 @@ If you are developing a production application, we recommend enabling type-aware
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+## Continuous integration
+
+GitHub Actions runs the [CI workflow](.github/workflows/ci.yml) on every push and pull request to `main` (it can also be started manually from the **Actions** tab). It uses Node.js 24 with npm caching and runs:
+
+```sh
+npm ci
+npm run lint   # oxlint
+npm run build  # tsc -b (typecheck) + vite build
+```
+
+Run the same commands locally to reproduce a CI failure.
+
+No repository secrets are required: the build does not need `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` (they are only checked at runtime in the browser).
+
+Optional: to block merging when CI fails, add a branch protection rule or ruleset for `main` (**Settings → Rules → Rulesets**) that requires the **Lint & build** status check.
