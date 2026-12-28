@@ -18,7 +18,7 @@ export const ProtectedRoute = () => {
 
   return (
     <main>
-      <Outlet />;
+      <Outlet />
     </main>
   );
 };

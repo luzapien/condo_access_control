@@ -1,7 +1,6 @@
 import type { QueryData } from "@supabase/supabase-js";
 import { supabase } from "../supabase/client";
 
-// Cambiamos la constante por una función constructora
 export const getVehiclesWithHousesQuery = () => 
   supabase.from("vehicles").select(`
     id,
@@ -19,6 +18,5 @@ export const getVehiclesWithHousesQuery = () =>
     )
   `);
 
-// Usamos ReturnType para mantener intacto el tipado automático
 export type VehiclesWithHouses = QueryData<ReturnType<typeof getVehiclesWithHousesQuery>>;
 export type VehicleWithHouse = VehiclesWithHouses[number];
