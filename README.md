@@ -38,10 +38,13 @@ GitHub Actions runs the [CI workflow](.github/workflows/ci.yml) on every push an
 ```sh
 npm ci
 npm run lint   # oxlint
+npm test       # vitest unit tests (single run)
 npm run build  # tsc -b (typecheck) + vite build
 ```
 
 Run the same commands locally to reproduce a CI failure.
+
+Unit tests use [Vitest](https://vitest.dev) with jsdom and React Testing Library. Test files live next to the code they cover as `*.test.ts` / `*.test.tsx` and mock the Supabase client, so they don't need a network connection or credentials. Use `npm run test:watch` while developing.
 
 No repository secrets are required: the build does not need `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` (they are only checked at runtime in the browser).
 
